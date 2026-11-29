@@ -20,3 +20,10 @@
 - [Military Strategy Books](https://yuval14.github.io/research/military-strategy/): International bibliography of military and strategic thought. [Source repository](https://github.com/yuval14/Military-Strategy-Books).
 
 For citations, licensing, version and access details, consult the canonical repositories. Detection resources require independent validation. This index is not a grant of rights to third-party materials.
+
+## Discovery resources
+
+- [Full portfolio text](https://yuval14.github.io/llms-full.txt)
+- [Research updates](https://yuval14.github.io/updates/)
+- [RSS feed](https://yuval14.github.io/rss.xml)
+- [Site search](https://yuval14.github.io/search/)
