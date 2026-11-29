@@ -2,16 +2,21 @@
 
 > Public research on cybersecurity, emerging technologies and national security.
 
+## Identity and navigation
+
+- [Research portfolio](https://yuval14.github.io/)
+- [About](https://yuval14.github.io/about/)
+- [Research projects](https://yuval14.github.io/research/)
+- [Project catalog JSON](https://yuval14.github.io/catalog.json)
+- [ORCID](https://orcid.org/0000-0002-0781-1338)
+
 ## Projects
 
-- [AI Cyber Shield](https://github.com/yuval14/Artificial-Intelligence-Cyber-Shield): AI security, safety, governance and agentic AI research
-- [Cyber Attribution](https://github.com/yuval14/Cyber-Attribution): Cyber attribution frameworks, evidence assessment and research data
-- [Cybersecurity Detection Engineering](https://github.com/yuval14/Cybersecurity-Detection-Engineering): Threat-informed detection, Sigma rules and threat hunting
-- [AI Security Tooling](https://github.com/yuval14/AI-Security-Tooling): Security tools and resources for artificial intelligence
-- [Managing the Cyber Frontline](https://github.com/yuval14/Managing-the-Cyber-Frontline): Cyber defense management and leadership
-- [Military Strategy Books](https://github.com/yuval14/Military-Strategy-Books): International bibliography of military and strategic thought
+- [AI Cyber Shield](https://yuval14.github.io/research/ai-cyber-shield/): AI security, safety, governance and agentic AI research. [Source repository](https://github.com/yuval14/Artificial-Intelligence-Cyber-Shield).
+- [Cyber Attribution](https://yuval14.github.io/research/cyber-attribution/): Cyber attribution frameworks, evidence assessment and research data. [Source repository](https://github.com/yuval14/Cyber-Attribution).
+- [Cybersecurity Detection Engineering](https://yuval14.github.io/research/detection-engineering/): Threat-informed detection, Sigma rules and threat hunting. [Source repository](https://github.com/yuval14/Cybersecurity-Detection-Engineering).
+- [AI Security Tooling](https://yuval14.github.io/research/ai-security-tooling/): Security tools and resources for artificial intelligence. [Source repository](https://github.com/yuval14/AI-Security-Tooling).
+- [Managing the Cyber Frontline](https://yuval14.github.io/research/cyber-frontline/): Cyber defense management and leadership; Forthcoming book; files not published in source repository. [Source repository](https://github.com/yuval14/Managing-the-Cyber-Frontline).
+- [Military Strategy Books](https://yuval14.github.io/research/military-strategy/): International bibliography of military and strategic thought. [Source repository](https://github.com/yuval14/Military-Strategy-Books).
 
-## Identity
-
-- [ORCID](https://orcid.org/0000-0002-0781-1338)
-- [GitHub](https://github.com/yuval14)
+For citations, licensing, version and access details, consult the canonical repositories. Detection resources require independent validation. This index is not a grant of rights to third-party materials.
