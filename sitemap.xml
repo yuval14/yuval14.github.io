@@ -1,2 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://yuval14.github.io/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://yuval14.github.io/</loc></url>
+  <url><loc>https://yuval14.github.io/about/</loc></url>
+  <url><loc>https://yuval14.github.io/research/</loc></url>
+  <url><loc>https://yuval14.github.io/research/ai-cyber-shield/</loc></url>
+  <url><loc>https://yuval14.github.io/research/cyber-attribution/</loc></url>
+  <url><loc>https://yuval14.github.io/research/detection-engineering/</loc></url>
+  <url><loc>https://yuval14.github.io/research/ai-security-tooling/</loc></url>
+  <url><loc>https://yuval14.github.io/research/cyber-frontline/</loc></url>
+  <url><loc>https://yuval14.github.io/research/military-strategy/</loc></url>
+</urlset>
