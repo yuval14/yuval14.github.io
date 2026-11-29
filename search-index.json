@@ -1,0 +1,56 @@
+[
+  {
+    "title": "Yuval Sinay | Cybersecurity and National Security Research",
+    "url": "https://yuval14.github.io/",
+    "description": "Research portfolio of Yuval Sinay: cyber attribution, AI security, detection engineering, cyber defense and military strategy.",
+    "text": "Home · Research projects · About Yuval Sinay Cybersecurity, emerging technologies and national security research. GitHub · ORCID · LinkedIn Research projects Explore the research scope and source materials of each project in the research index . AI Cyber Shield AI security, safety, governance and agentic AI research Cyber Attribution Cyber attribution frameworks, evidence assessment and research data Cybersecurity Detection Engineering Threat-informed detection, Sigma rules and threat hunting AI Security Tooling Security tools and resources for artificial intelligence Managing the Cyber Frontline Cyber defense management and leadership Military Strategy Books International bibliography of military and strategic thought Research interests Cyber attribution, agentic AI security, national cyber defense, detection engineering, cyber deterrence and military strategy. Machine-readable project catalog · AI-readable overview Consult each repository for licensing, citations and limitations. Research resources do not necessarily represent the views of any employer or institution."
+  },
+  {
+    "title": "About Yuval Sinay | Yuval Sinay",
+    "url": "https://yuval14.github.io/about/",
+    "description": "Research interests and public professional profiles of Yuval Sinay.",
+    "text": "Home · Research projects · About · Machine-readable catalog About Yuval Sinay Yuval Sinay maintains public research resources on cybersecurity, emerging technologies and national security, with an emphasis on cyber attribution, agentic AI security, detection engineering and strategic studies. Research identity ORCID GitHub LinkedIn Research principles Consult source provenance, document assumptions, distinguish evidence from assessment, and cite the specific version used. Public research resources do not necessarily represent the views of any employer or institution. Explore research projects Research portfolio of Yuval Sinay . Consult the source repositories for licensing, citation details and limitations."
+  },
+  {
+    "title": "Research projects | Yuval Sinay",
+    "url": "https://yuval14.github.io/research/",
+    "description": "Six public research projects covering cybersecurity, AI security and strategic studies.",
+    "text": "Home · Research projects · About · Machine-readable catalog Research projects Explore six public repositories and their research scope, source documents and citation metadata. Artificial Intelligence Cyber Shield AI security, safety, governance and assurance Cyber Attribution Evidence-based cyber attribution and research data Cybersecurity Detection Engineering Threat-informed detection and threat hunting AI Security Tooling Practical security assessment and operational workbooks Managing the Cyber Frontline Cybersecurity leadership and decision-making Military Strategy Books International bibliography of strategic thought Research portfolio of Yuval Sinay . Consult the source repositories for licensing, citation details and limitations."
+  },
+  {
+    "title": "Artificial Intelligence Cyber Shield | Yuval Sinay",
+    "url": "https://yuval14.github.io/research/ai-cyber-shield/",
+    "description": "AI security, safety, governance and assurance",
+    "text": "Home · Research projects · About · Machine-readable catalog Research projects / Artificial Intelligence Cyber Shield Artificial Intelligence Cyber Shield A curated knowledge base connecting AI governance, threat modeling, agent security, red teaming, system hardening, incident response and assurance. It is intended for security practitioners, researchers, engineers and policymakers. Research scope AI agent security AI assurance and governance Secure AI engineering AI incident management Source and citation Canonical GitHub repository · Citation metadata Selected resources Knowledge map AI security frameworks See the source repository for current status, access conditions, limitations and licensing. Related research Cyber Attribution Cybersecurity Detection Engineering AI Security Tooling Managing the Cyber Frontline Military Strategy Books Research portfolio of Yuval Sinay . Consult the source repositories for licensing, citation details and limitations."
+  },
+  {
+    "title": "Cyber Attribution | Yuval Sinay",
+    "url": "https://yuval14.github.io/research/cyber-attribution/",
+    "description": "Evidence-based cyber attribution and research data",
+    "text": "Home · Research projects · About · Machine-readable catalog Research projects / Cyber Attribution Cyber Attribution A research repository for evaluating technical and strategic evidence, documenting alternative hypotheses and expressing confidence. It covers cyber and influence operations, attribution frameworks, threat intelligence, concealment and AI-assisted analysis. Research scope Research datasets and provenance Evidence and confidence assessment Technical and strategic attribution Counter-deception and structured analysis Source and citation Canonical GitHub repository · Citation metadata Selected resources Research data Attribution frameworks See the source repository for current status, access conditions, limitations and licensing. Related research Artificial Intelligence Cyber Shield Cybersecurity Detection Engineering AI Security Tooling Managing the Cyber Frontline Military Strategy Books Research portfolio of Yuval Sinay . Consult the source repositories for licensing, citation details and limitations."
+  },
+  {
+    "title": "Cybersecurity Detection Engineering | Yuval Sinay",
+    "url": "https://yuval14.github.io/research/detection-engineering/",
+    "description": "Threat-informed detection and threat hunting",
+    "text": "Home · Research projects · About · Machine-readable catalog Research projects / Cybersecurity Detection Engineering Cybersecurity Detection Engineering A practical repository supporting the design, validation and governance of detections across their lifecycle. It includes Sigma rules, correlation guidance, log-source confidence assessment and frameworks for identifying possible AI-enabled adversary activity. Rules require independent validation; observed agentic behavior does not prove AI involvement. Research scope Sigma and correlation logic Detection lifecycle and governance Threat hunting AI involvement assessment Source and citation Canonical GitHub repository · Citation metadata Selected resources AIDAF framework Log-source confidence See the source repository for current status, access conditions, limitations and licensing. Related research Artificial Intelligence Cyber Shield Cyber Attribution AI Security Tooling Managing the Cyber Frontline Military Strategy Books Research portfolio of Yuval Sinay . Consult the source repositories for licensing, citation details and limitations."
+  },
+  {
+    "title": "AI Security Tooling | Yuval Sinay",
+    "url": "https://yuval14.github.io/research/ai-security-tooling/",
+    "description": "Practical security assessment and operational workbooks",
+    "text": "Home · Research projects · About · Machine-readable catalog Research projects / AI Security Tooling AI Security Tooling A collection of Excel-based tools that translate security requirements into assessments, checklists, dashboards and operational plans. Topics include AI SOC observability, AI red teaming, cloud monitoring and OT telemetry. Consult individual workbook pages for current availability and scope. Research scope AI SOC observability AI red team governance Cloud security operations OT monitoring Source and citation Canonical GitHub repository · Citation metadata Selected resources AI SOC workbook AI red team workbook See the source repository for current status, access conditions, limitations and licensing. Related research Artificial Intelligence Cyber Shield Cyber Attribution Cybersecurity Detection Engineering Managing the Cyber Frontline Military Strategy Books Research portfolio of Yuval Sinay . Consult the source repositories for licensing, citation details and limitations."
+  },
+  {
+    "title": "Managing the Cyber Frontline | Yuval Sinay",
+    "url": "https://yuval14.github.io/research/cyber-frontline/",
+    "description": "Cybersecurity leadership and decision-making",
+    "text": "Home · Research projects · About · Machine-readable catalog Research projects / Managing the Cyber Frontline Managing the Cyber Frontline A forthcoming Hebrew-language professional book by Yuval Sinay on leadership, risk, people, resilience, AI and crisis management. The repository currently contains preparation and publication metadata; the book itself has not been released there. Research scope Leadership and people Risk and decision-making Organizational resilience Crisis management Source and citation Canonical GitHub repository · Citation metadata See the source repository for current status, access conditions, limitations and licensing. Related research Artificial Intelligence Cyber Shield Cyber Attribution Cybersecurity Detection Engineering AI Security Tooling Military Strategy Books Research portfolio of Yuval Sinay . Consult the source repositories for licensing, citation details and limitations."
+  },
+  {
+    "title": "Military Strategy Books | Yuval Sinay",
+    "url": "https://yuval14.github.io/research/military-strategy/",
+    "description": "International bibliography of strategic thought",
+    "text": "Home · Research projects · About · Machine-readable catalog Research projects / Military Strategy Books Military Strategy Books A curated bibliography of classical texts, professional military education and scholarly studies. The catalog distinguishes intellectual or institutional origin from publisher location and the country studied. It links to publishers and lawful access sources rather than hosting third-party books. Research scope Grand strategy Military theory Military innovation Cyber and military AI Source and citation Canonical GitHub repository · Citation metadata Selected resources Full catalog Selection methodology See the source repository for current status, access conditions, limitations and licensing. Related research Artificial Intelligence Cyber Shield Cyber Attribution Cybersecurity Detection Engineering AI Security Tooling Managing the Cyber Frontline Research portfolio of Yuval Sinay . Consult the source repositories for licensing, citation details and limitations."
+  }
+]
