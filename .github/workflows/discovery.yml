@@ -1,5 +1,11 @@
 name: Search discovery maintenance
 on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ['pages build and deployment']
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: '41 6 * * *'
   workflow_dispatch:
@@ -28,6 +34,7 @@ jobs:
             llms-full.txt
             search-index.json
   notify:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
