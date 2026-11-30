@@ -24,7 +24,12 @@
       "description": "Threat-informed detection, Sigma rules and threat hunting",
       "landingPage": "https://yuval14.github.io/research/detection-engineering/",
       "citation": "https://github.com/yuval14/Cybersecurity-Detection-Engineering/blob/main/CITATION.cff",
-      "interactivePortal": "https://yuval14.github.io/Cybersecurity-Detection-Engineering/"
+      "interactivePortal": "https://yuval14.github.io/Cybersecurity-Detection-Engineering/",
+      "additionalPortals": [
+        "https://yuval14.github.io/Cybersecurity-Detection-Engineering/books.html",
+        "https://yuval14.github.io/Cybersecurity-Detection-Engineering/sources.html",
+        "https://yuval14.github.io/Cybersecurity-Detection-Engineering/quality.html"
+      ]
     },
     {
       "name": "AI Security Tooling",

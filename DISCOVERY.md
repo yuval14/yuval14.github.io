@@ -1,0 +1,3 @@
+# Search discovery maintenance
+
+The scheduled workflow regenerates sitemap, AI indexes and local search index from canonical pages and catalog.json. Generated files are published as a review artifact; copy reviewed changes to main to publish with the existing branch-based Pages setup. This intentionally avoids automated commits that do not trigger Pages deployment. IndexNow checks the published sitemap and key file daily and sends new or changed available URLs only. State is cached; cache expiry may cause a fresh submission. Google is not an IndexNow participant; keep the sitemap submitted in Search Console. No indexing or ranking is guaranteed.
