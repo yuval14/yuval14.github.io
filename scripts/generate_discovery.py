@@ -3,7 +3,10 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 import json, re, xml.etree.ElementTree as ET
+from publication_gate import load_policy, validate_sources, validate_outputs, fail
 ROOT=Path(__file__).resolve().parents[1]
+policy=load_policy()
+fail(validate_sources(policy))
 BASE="https://yuval14.github.io/"
 class Page(HTMLParser):
     def __init__(self):
@@ -25,8 +28,9 @@ def clean(s): return re.sub(r"\s+"," ",s).strip()
 catalog=json.loads((ROOT/"catalog.json").read_text())
 projects=catalog["projects"]
 records=[]
-for p in sorted(ROOT.rglob("index.html")):
-    if any(part.startswith(".") for part in p.relative_to(ROOT).parts): continue
+for path in sorted(policy["sources"]):
+    if path == "catalog.json": continue
+    p=ROOT/path
     parser=Page(); parser.feed(p.read_text(encoding="utf-8"))
     url=BASE+p.parent.relative_to(ROOT).as_posix().removeprefix("./").strip(".")
     if not url.endswith("/"): url+="/"
@@ -34,7 +38,7 @@ for p in sorted(ROOT.rglob("index.html")):
 portals=[]
 for p in projects:
     for u in [p["interactivePortal"],*p.get("additionalPortals",[])]:
-        if urlsplit(u).netloc!="yuval14.github.io" or not u.startswith(BASE): raise ValueError("Unexpected portal "+u)
+        if u not in policy["portals"]: raise ValueError("Portal not approved")
         portals.append((p["name"],u))
 urls=sorted(set([r["url"] for r in records if not r["url"].endswith("/search/")]+[u for _,u in portals]))
 ns="http://www.sitemaps.org/schemas/sitemap/0.9"; ET.register_namespace("",ns)
@@ -51,4 +55,5 @@ short+="\n## Additional portals\n\n"+"".join(f"- [{name}]({u})\n" for name,u in 
 full=short+"\n## Portfolio page text\n\n"+"\n\n".join(f"### {r['title']}\n\nSource: {r['url']}\n\n{r['text']}" for r in records)+"\n"
 (ROOT/"llms-full.txt").write_text(full,encoding="utf-8")
 (ROOT/"search-index.json").write_text(json.dumps(records,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+fail(validate_outputs(policy))
 print(f"Generated {len(urls)} sitemap URLs, {len(records)} local search records and AI discovery files.")

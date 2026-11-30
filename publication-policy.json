@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "classification": "PUBLIC",
+  "reviewBasis": "Existing public portfolio scope; automated baseline is not a human security approval.",
+  "sources": {
+    "about/index.html": {
+      "classification": "PUBLIC",
+      "gitBlobSha": "6e0df7340d868a361bd4c15c8837edc6b00736b6"
+    },
+    "catalog.json": {
+      "classification": "PUBLIC",
+      "gitBlobSha": "435f3520f6e4466ec18ca791117fd7fd6f3df121"
+    },
+    "index.html": {
+      "classification": "PUBLIC",
+      "gitBlobSha": "0572f2b75deab0e8abe5c29d1baadb6487ebd32b"
+    },
+    "research/ai-cyber-shield/index.html": {
+      "classification": "PUBLIC",
+      "gitBlobSha": "d8f250d2667adb7a2f11625292aadd1a143be6c1"
+    },
+    "research/ai-security-tooling/index.html": {
+      "classification": "PUBLIC",
+      "gitBlobSha": "5b1b02a24bf7fa4a9ca1e1abfb0b5736607012b4"
+    },
+    "research/cyber-attribution/index.html": {
+      "classification": "PUBLIC",
+      "gitBlobSha": "c07303f3199ebcb336af40a144e62efa04a5ce69"
+    },
+    "research/cyber-frontline/index.html": {
+      "classification": "PUBLIC",
+      "gitBlobSha": "933f0e56b1be9e9f263c2b4cfde057fdc20a7bcd"
+    },
+    "research/detection-engineering/index.html": {
+      "classification": "PUBLIC",
+      "gitBlobSha": "2f24906840cdbc67698b5f97cea7cec4a3fd8e7d"
+    },
+    "research/index.html": {
+      "classification": "PUBLIC",
+      "gitBlobSha": "8e5192c17089ab78d7b94f935eb9089c1c957374"
+    },
+    "research/military-strategy/index.html": {
+      "classification": "PUBLIC",
+      "gitBlobSha": "dfc60a8e498dcd6d551bc953f81cfda7d5f8e245"
+    },
+    "search/index.html": {
+      "classification": "PUBLIC",
+      "gitBlobSha": "d2a72ad6fa8a5ef464cb4056fe1aad18028e87fa"
+    },
+    "updates/index.html": {
+      "classification": "PUBLIC",
+      "gitBlobSha": "5ade7bbb17b9117b603598d41e0cbde1cdcdaa0f"
+    }
+  },
+  "portals": [
+    "https://yuval14.github.io/Artificial-Intelligence-Cyber-Shield/explorer.html",
+    "https://yuval14.github.io/Cyber-Attribution/explorer.html",
+    "https://yuval14.github.io/Cybersecurity-Detection-Engineering/",
+    "https://yuval14.github.io/Cybersecurity-Detection-Engineering/books.html",
+    "https://yuval14.github.io/Cybersecurity-Detection-Engineering/sources.html",
+    "https://yuval14.github.io/Cybersecurity-Detection-Engineering/quality.html",
+    "https://yuval14.github.io/AI-Security-Tooling/",
+    "https://yuval14.github.io/Managing-the-Cyber-Frontline/",
+    "https://yuval14.github.io/Military-Strategy-Books/"
+  ],
+  "outputs": [
+    "sitemap.xml",
+    "llms.txt",
+    "llms-full.txt",
+    "search-index.json"
+  ]
+}

@@ -19,8 +19,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Test fail-closed publication gate
+        run: python3 -m unittest discover -s scripts -p "test_publication_gate.py"
+      - name: Check approved sources
+        run: python3 scripts/publication_gate.py
       - name: Regenerate discovery indexes
         run: python3 scripts/generate_discovery.py
+      - name: Scan generated outputs
+        run: python3 scripts/publication_gate.py --outputs
       - name: Validate local links
         run: python3 scripts/check_links.py
       - name: Report changes requiring publication
@@ -34,6 +40,7 @@ jobs:
             llms-full.txt
             search-index.json
   notify:
+    needs: generate
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -44,6 +51,8 @@ jobs:
           path: .discovery-state
           key: discovery-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: discovery-
+      - name: Check approved sources and committed outputs
+        run: python3 scripts/publication_gate.py --outputs
       - name: Check published pages and submit changed URLs
         run: python3 scripts/indexnow.py
       - uses: actions/cache/save@v4
