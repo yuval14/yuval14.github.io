@@ -31,7 +31,7 @@ jobs:
         run: python3 scripts/check_links.py
       - name: Report changes requiring publication
         run: git diff --stat
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: generated-discovery
           path: |
