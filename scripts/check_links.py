@@ -42,6 +42,10 @@ def check(source, raw):
     if u.netloc != "yuval14.github.io":
         external.add(u._replace(fragment="").geturl())
         return
+    # GitHub project Pages are separate deployments, not files in this checkout.
+    if u.path.strip("/").split("/")[0] in ["Artificial-Intelligence-Cyber-Shield","Cyber-Attribution","Cybersecurity-Detection-Engineering","AI-Security-Tooling","Managing-the-Cyber-Frontline","Military-Strategy-Books"]:
+        external.add(u._replace(fragment="").geturl())
+        return
     target = (ROOT / unquote(u.path).lstrip("/")).resolve()
     if not target.is_relative_to(ROOT):
         failures.append(f"Outside site: {source} -> {raw}")

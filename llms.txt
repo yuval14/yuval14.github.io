@@ -27,3 +27,15 @@ For citations, licensing, version and access details, consult the canonical repo
 - [Research updates](https://yuval14.github.io/updates/)
 - [RSS feed](https://yuval14.github.io/rss.xml)
 - [Site search](https://yuval14.github.io/search/)
+
+## Interactive project portals
+
+- [AI Cyber Shield](https://yuval14.github.io/Artificial-Intelligence-Cyber-Shield/explorer.html)
+- [Cyber Attribution](https://yuval14.github.io/Cyber-Attribution/explorer.html)
+- [Cybersecurity Detection Engineering](https://yuval14.github.io/Cybersecurity-Detection-Engineering/)
+- [AI Security Tooling](https://yuval14.github.io/AI-Security-Tooling/)
+- [Managing the Cyber Frontline](https://yuval14.github.io/Managing-the-Cyber-Frontline/)
+- [Military Strategy Books](https://yuval14.github.io/Military-Strategy-Books/)
+- [Detection books](https://yuval14.github.io/Cybersecurity-Detection-Engineering/books.html)
+- [Detection research sources](https://yuval14.github.io/Cybersecurity-Detection-Engineering/sources.html)
+- [Detection quality observatory](https://yuval14.github.io/Cybersecurity-Detection-Engineering/quality.html)
