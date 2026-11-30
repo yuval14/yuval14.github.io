@@ -7,28 +7,32 @@
       "url": "https://github.com/yuval14/Artificial-Intelligence-Cyber-Shield",
       "description": "AI security, safety, governance and agentic AI research",
       "landingPage": "https://yuval14.github.io/research/ai-cyber-shield/",
-      "citation": "https://github.com/yuval14/Artificial-Intelligence-Cyber-Shield/blob/main/CITATION.cff"
+      "citation": "https://github.com/yuval14/Artificial-Intelligence-Cyber-Shield/blob/main/CITATION.cff",
+      "interactivePortal": "https://yuval14.github.io/Artificial-Intelligence-Cyber-Shield/explorer.html"
     },
     {
       "name": "Cyber Attribution",
       "url": "https://github.com/yuval14/Cyber-Attribution",
       "description": "Cyber attribution frameworks, evidence assessment and research data",
       "landingPage": "https://yuval14.github.io/research/cyber-attribution/",
-      "citation": "https://github.com/yuval14/Cyber-Attribution/blob/main/CITATION.cff"
+      "citation": "https://github.com/yuval14/Cyber-Attribution/blob/main/CITATION.cff",
+      "interactivePortal": "https://yuval14.github.io/Cyber-Attribution/explorer.html"
     },
     {
       "name": "Cybersecurity Detection Engineering",
       "url": "https://github.com/yuval14/Cybersecurity-Detection-Engineering",
       "description": "Threat-informed detection, Sigma rules and threat hunting",
       "landingPage": "https://yuval14.github.io/research/detection-engineering/",
-      "citation": "https://github.com/yuval14/Cybersecurity-Detection-Engineering/blob/main/CITATION.cff"
+      "citation": "https://github.com/yuval14/Cybersecurity-Detection-Engineering/blob/main/CITATION.cff",
+      "interactivePortal": "https://yuval14.github.io/Cybersecurity-Detection-Engineering/"
     },
     {
       "name": "AI Security Tooling",
       "url": "https://github.com/yuval14/AI-Security-Tooling",
       "description": "Security tools and resources for artificial intelligence",
       "landingPage": "https://yuval14.github.io/research/ai-security-tooling/",
-      "citation": "https://github.com/yuval14/AI-Security-Tooling/blob/main/CITATION.cff"
+      "citation": "https://github.com/yuval14/AI-Security-Tooling/blob/main/CITATION.cff",
+      "interactivePortal": "https://yuval14.github.io/AI-Security-Tooling/"
     },
     {
       "name": "Managing the Cyber Frontline",
@@ -36,14 +40,16 @@
       "description": "Cyber defense management and leadership",
       "landingPage": "https://yuval14.github.io/research/cyber-frontline/",
       "citation": "https://github.com/yuval14/Managing-the-Cyber-Frontline/blob/main/CITATION.cff",
-      "status": "Forthcoming book; files not published in source repository"
+      "status": "Forthcoming book; files not published in source repository",
+      "interactivePortal": "https://yuval14.github.io/Managing-the-Cyber-Frontline/"
     },
     {
       "name": "Military Strategy Books",
       "url": "https://github.com/yuval14/Military-Strategy-Books",
       "description": "International bibliography of military and strategic thought",
       "landingPage": "https://yuval14.github.io/research/military-strategy/",
-      "citation": "https://github.com/yuval14/Military-Strategy-Books/blob/main/CITATION.cff"
+      "citation": "https://github.com/yuval14/Military-Strategy-Books/blob/main/CITATION.cff",
+      "interactivePortal": "https://yuval14.github.io/Military-Strategy-Books/"
     }
   ],
   "website": "https://yuval14.github.io/",
