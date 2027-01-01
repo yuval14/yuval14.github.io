@@ -5,6 +5,7 @@ import collections
 import concurrent.futures as futures
 import dataclasses
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 import html
 import http.client
 import ssl
@@ -52,6 +53,9 @@ MD_REF = re.compile(r"^\s*\[[^\]]+\]:\s*(<[^>]+>|[^\s]+)", re.M)
 REF_SECTION = re.compile(r"(?i)^#{1,6}\s+.*\b(references|bibliography|sources|citations)\b")
 JSON_PATH = {"path", "file", "href", "url", "landingpage", "interactiveportal", "image", "citation"}
 MAX_REDIRECTS = 5
+MAX_REMOTE_ATTEMPTS = 3
+MAX_RETRY_DELAY = 10
+RETRYABLE_HTTP = {408, 425, 429, 500, 502, 503, 504}
 
 @dataclasses.dataclass(frozen=True)
 class Link:
@@ -303,27 +307,62 @@ def remote(raw):
                     response = connection.getresponse()
                     code = response.status
                     redirect = response.getheader("Location")
+                    retry_after = response.getheader("Retry-After")
                     response.close()
                 finally:
                     connection.close()
             if code in (301, 302, 303, 307, 308) and redirect:
                 current = urljoin(current, redirect)
                 continue
-            return code
+            return code, retry_after
         raise ValueError("redirect limit")
-    try:
-        code = one()
-        if code in (404, 410):
-            time.sleep(0.3)
-            code2 = one()
-            if code2 in (404, 410):
-                return "broken", f"HTTP {code}, {code2}"
-            code = code2
-        if 200 <= code < 300:
-            return "success", f"HTTP {code}"
-        return "inconclusive", f"HTTP {code}"
-    except (OSError, ValueError, http.client.HTTPException, TimeoutError):
-        return "inconclusive", "connection, DNS or destination-policy failure"
+    history = []
+    previous_missing = False
+    for attempt in range(MAX_REMOTE_ATTEMPTS):
+        retry_after = None
+        try:
+            code, retry_after = one()
+        except ValueError:
+            history.append("URL/destination policy or redirect failure")
+            return "inconclusive", "; ".join(history)
+        except (OSError, http.client.HTTPException, TimeoutError):
+            history.append("connection or DNS failure")
+            previous_missing = False
+            delay = min(2 ** attempt, MAX_RETRY_DELAY)
+        else:
+            history.append(f"HTTP {code}")
+            if 200 <= code < 300:
+                return "success", "; ".join(history)
+            if code in (404, 410):
+                # A missing resource is an error only after two consecutive missing responses.
+                if previous_missing:
+                    return "broken", "; ".join(history)
+                previous_missing = True
+                delay = 2
+            elif code in RETRYABLE_HTTP:
+                previous_missing = False
+                delay = min(2 ** (attempt + 1), MAX_RETRY_DELAY)
+                if retry_after:
+                    try:
+                        if retry_after.isdecimal():
+                            seconds = int(retry_after)
+                        else:
+                            stamp = parsedate_to_datetime(retry_after)
+                            seconds = max(0, (stamp - datetime.now(timezone.utc)).total_seconds())
+                        # Do not hammer an endpoint that requests a long cooldown.
+                        if seconds > MAX_RETRY_DELAY:
+                            history.append("Retry-After exceeds retry budget")
+                            return "inconclusive", "; ".join(history)
+                        delay = max(delay, seconds)
+                    except (TypeError, ValueError, OverflowError):
+                        pass
+            else:
+                # Access restrictions and other non-success results are not bypassed.
+                return "inconclusive", "; ".join(history)
+        if attempt + 1 < MAX_REMOTE_ATTEMPTS:
+            time.sleep(delay)
+    return "inconclusive", "; ".join(history)
+
 
 def duplicate_candidates(documents):
     # Exact normalized substantial sections only, excluding common governance and references.
@@ -451,7 +490,7 @@ def audit(root, check_external=False):
         "limitations": ["Tracked UTF-8 documentation and selected index formats; not binary contents or full Markdown/JS rendering.",
                         "GitHub Pages paths checked against source; deployed availability and dynamic anchors are not guaranteed.",
                         "Exact normalized section matches are review candidates, not semantic duplication.",
-                        "External HTTP success is not evidence of source authenticity; non-404/410 failures are inconclusive.",
+                        "External HTTP success is not evidence of source authenticity; two consecutive 404/410 results are errors, while access restrictions and unresolved transient failures are inconclusive.",
                         "Public IP validation, pinned connections and redirect checks reduce network risk; run only on isolated hosted runners without secrets.",
                         "No automatic source edits or publication."]
     }
