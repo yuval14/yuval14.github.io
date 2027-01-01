@@ -1,5 +1,6 @@
 """Regression tests for exact-content historical false-positive classification."""
 import hashlib
+import subprocess
 import unittest
 from pathlib import Path
 import security_deep_audit as audit
@@ -8,11 +9,12 @@ class HistoryAuditTests(unittest.TestCase):
     def setUp(self):
         audit.counts.clear()
         audit.findings.clear()
-        source = (Path(__file__).parent / "test_portfolio_quality.py").read_bytes()
-        current = b'"https://" + "test-user" + ":" + "test-placeholder" + "@" + "foo.org"'
-        old = b'"https://' + b'user' + b':' + b'pass' + b'@foo.org"'
-        self.assertEqual(source.count(current), 1)
-        self.fixture = source.replace(current, old)
+        # Read the original audited blob from Git history, not the mutable current
+        # test file. The workflow checks out full history. Fail closed if missing.
+        self.fixture = subprocess.check_output(
+            ["git", "cat-file", "blob", "a4599511a880f8ec66d390520b1d356488b23999"],
+            cwd=Path(__file__).resolve().parent.parent,
+        )
         self.assertEqual(hashlib.sha256(self.fixture).hexdigest(), audit.LEGACY_SYNTHETIC_FIXTURE_SHA256)
 
     def test_exact_historical_fixture_is_counted_not_failed(self):
