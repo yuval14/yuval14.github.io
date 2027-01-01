@@ -1,0 +1,83 @@
+name: Research Portfolio Quality Observatory
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/portfolio-quality.yml'
+      - 'scripts/portfolio_quality.py'
+      - 'scripts/test_portfolio_quality.py'
+      - 'portfolio-quality.html'
+      - 'PORTFOLIO-QUALITY.md'
+  schedule:
+    - cron: '37 4 * * 1'
+  workflow_dispatch:
+    inputs:
+      external:
+        description: Check external HTTP links (may take several minutes)
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-quality-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    name: ${{ matrix.mode }} portfolio audit
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [local, external]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Skip external audit if explicitly disabled
+        id: mode
+        shell: bash
+        env:
+          MODE: ${{ matrix.mode }}
+          EVENT: ${{ github.event_name }}
+          EXTERNAL: ${{ inputs.external }}
+        run: |
+          if [[ "$MODE" == "external" && "$EVENT" == "workflow_dispatch" && "$EXTERNAL" != "true" ]]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.mode.outputs.run == 'true'
+        with:
+          persist-credentials: false
+      - name: Test audit implementation
+        if: steps.mode.outputs.run == 'true'
+        run: python3 -m unittest discover -s scripts -p test_portfolio_quality.py -v
+      - name: Clone current public repository branches
+        if: steps.mode.outputs.run == 'true'
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 - <<'PY'
+          import pathlib, subprocess, sys
+          sys.path.insert(0, 'scripts')
+          from portfolio_quality import REPOS, OWNER
+          root = pathlib.Path('portfolio-checkouts')
+          root.mkdir(exist_ok=True)
+          for repo, branch in REPOS.items():
+              subprocess.run(['git', 'clone', '--depth=1', '--single-branch', '--branch', branch, '--', f'https://github.com/{OWNER}/{repo}.git', str(root/repo)], check=True)
+          PY
+      - name: Run portfolio audit and write evidence
+        if: steps.mode.outputs.run == 'true'
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          args=()
+          if [[ "$MODE" == "external" ]]; then args+=(--external); fi
+          python3 scripts/portfolio_quality.py --root portfolio-checkouts --output portfolio-report "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.mode.outputs.run == 'true'
+        with:
+          name: portfolio-quality-${{ matrix.mode }}
+          path: portfolio-report/
+          if-no-files-found: warn
+          retention-days: 30
