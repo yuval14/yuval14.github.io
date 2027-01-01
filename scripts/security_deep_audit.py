@@ -1,14 +1,24 @@
 """Read-only history and document metadata audit; aggregate counts only."""
-import subprocess, re, json, io, zipfile, sys
+import subprocess, re, json, io, zipfile, sys, hashlib
 from collections import Counter
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from security_hygiene import PATTERNS
 def git(*args): return subprocess.check_output(["git",*args])
 counts=Counter(); findings=Counter()
+# Verified legacy negative-test fixture (scripts/test_portfolio_quality.py at
+# fb0b6dc8b9aaebd1fea6a434faa9dd411e09de1f). Exact entire-blob SHA-256;
+# no path/domain-wide or pattern-wide exemptions. Never suppress other findings.
+LEGACY_SYNTHETIC_FIXTURE_SHA256 = "092b9e2bfdd685bcefc34d82418a7eff7332203c97b0de36465f69fe57af444d"
 def scan(data, scope):
     for name, pattern in PATTERNS.items():
-        if re.search(pattern,data): findings[scope+":"+name]+=1
+        if not re.search(pattern,data):
+            continue
+        if (scope == "history" and name == "credential-url"
+                and hashlib.sha256(data).hexdigest() == LEGACY_SYNTHETIC_FIXTURE_SHA256):
+            counts["reviewed_historical_synthetic_fixture_matches"] += 1
+            continue
+        findings[scope+":"+name]+=1
 def document(data, suffix):
     counts["documents_attempted"]+=1
     try:
