@@ -135,7 +135,7 @@ def extract(repo, path, text):
                 elif key == "citation":
                     for m in URL.finditer(v):
                         add(0, m.group().rstrip(".,;:"))
-                elif key in JSON_PATH and not re.search(r"https?://", v) and len(v) < 512 and re.search(r"\.(?:md|html?|xlsx|pdf|svg|png|json)$", v, re.I):
+                elif (not (path.startswith("research-intelligence/documents/") and key == "path")) and key in JSON_PATH and not re.search(r"https?://", v) and len(v) < 512 and re.search(r"\.(?:md|html?|xlsx|pdf|svg|png|json)$", v, re.I):
                     add(0, v)
         walk(json.loads(text))
     if suffix == ".xml":

@@ -1,0 +1,62 @@
+name: Research intelligence refresh and evidence
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/research-intelligence.yml'
+      - 'scripts/research_intelligence.py'
+      - 'scripts/research_catalog.py'
+      - 'scripts/research_mcp.py'
+      - 'scripts/test_research_intelligence.py'
+      - 'research-intelligence/**'
+      - 'research-intelligence.html'
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: research-intelligence-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test metadata and graph integrity
+        run: python3 -m unittest discover -s scripts -p test_research_intelligence.py -v
+      - name: Fetch current public source revisions
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 - <<'PY'
+          import pathlib, subprocess, sys
+          sys.path.insert(0,'scripts')
+          from research_intelligence import REPOS, OWNER
+          root=pathlib.Path('research-checkouts')
+          root.mkdir(exist_ok=True)
+          for repo,(branch,_) in REPOS.items():
+              subprocess.run(['git','clone','--depth=1','--single-branch','--branch',branch,'--',f'https://github.com/{OWNER}/{repo}.git',str(root/repo)],check=True)
+          PY
+      - name: Build sensitivity-checked candidate and revision changes
+        run: |
+          python3 scripts/research_intelligence.py --root research-checkouts --out candidate/research-intelligence --baseline research-intelligence
+          python3 - <<'PY'
+          import json,os,pathlib
+          root=pathlib.Path('candidate/research-intelligence')
+          m=json.loads((root/'metrics.json').read_text()); c=json.loads((root/'changes.json').read_text())
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              f.write('# Research intelligence candidate\n\n')
+              f.write(f"Documents: {m['documents']}; topics: {m['topic_count']}; graph edges: {m['graph']['edges']}\n\n")
+              f.write(f"Source changes: {len(c['added'])} added, {len(c['changed'])} changed, {len(c['removed'])} removed.\n\n")
+              f.write('Review the candidate artifact and approve a separate publication commit. No public source or metadata page was changed by this workflow.\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-intelligence-candidate
+          path: candidate/research-intelligence/
+          retention-days: 30
