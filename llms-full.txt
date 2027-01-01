@@ -59,7 +59,7 @@ Home · Research projects · About · Machine-readable catalog Research projects
 ## Canonical project repositories
 
 - AI Cyber Shield: https://github.com/yuval14/Artificial-Intelligence-Cyber-Shield
-  Citation: https://github.com/yuval14/Artificial-Intelligence-Cyber-Shield/blob/main/CITATION.cff
+  Citation: https://github.com/yuval14/Artificial-Intelligence-Cyber-Shield/blob/master/CITATION.cff
 - Cyber Attribution: https://github.com/yuval14/Cyber-Attribution
   Citation: https://github.com/yuval14/Cyber-Attribution/blob/main/CITATION.cff
 - Cybersecurity Detection Engineering: https://github.com/yuval14/Cybersecurity-Detection-Engineering
