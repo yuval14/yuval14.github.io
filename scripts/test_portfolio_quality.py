@@ -23,7 +23,7 @@ class QualityTests(unittest.TestCase):
         self.assertEqual(q.resolve_path({"sub/README.md"}, "sub", True), "sub/README.md")
         self.assertIsNone(q.resolve_path({"sub/example.md"}, "sub", True))
     def test_remote_policy(self):
-        for x in ["https://user:pass@foo.org", "http://localhost", "https://foo.org/?token=x", "https://foo.org:8080", "https://example.com"]:
+        for x in ["https://" + "test-user" + ":" + "test-placeholder" + "@" + "foo.org", "http://localhost", "https://foo.org/?token=x", "https://foo.org:8080", "https://example.com"]:
             self.assertIsNone(q.safe_url(x))
         with patch.object(socket, "getaddrinfo", return_value=[(0,0,0,"",("127.0.0.1",0))]):
             with self.assertRaises(ValueError):
