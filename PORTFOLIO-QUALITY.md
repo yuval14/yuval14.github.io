@@ -27,7 +27,7 @@ The detailed [cross-repository content ownership map](https://github.com/yuval14
 - Flag substantial identical normalized sections across repositories for manual review. This is not semantic duplicate detection.
 - External HTTP checks use bounded concurrency (12 workers, at most two per original host), a fixed maximum of 5,000 distinct URLs, no credentials, and validated redirects. Only two consecutive 404/410 outcomes count as confirmed HTTP failures. Transient HTTP 408/425/429/500/502/503/504 and connection/DNS failures are retried within a three-attempt budget; long Retry-After requests are respected by stopping the check. Access denials and policy-invalid destinations are not retried or bypassed. Unresolved outcomes remain inconclusive. Placeholder and credential-bearing URLs are excluded. HTTP success does not validate source quality.
 - The external job can be disabled for manual dispatch. An omitted or incomplete external check is not a passing external audit. Detailed artifacts remain attached to the corresponding run for 30 days; the dashboard displays workflow status, not sensitive findings.
-- Review and repair the authoritative sources; do not silently delete duplicated material or disable security gates to obtain a passing status.
+- Review and repair the authoritative sources; do not silently delete duplicated material or disable security gates to obtain a passing status. If a publisher has suspended dataset access and its project site is unreliable in CI, link to a verified scholarly description or official archival copy, label it as a related publication rather than a dataset download, retain dataset identity and access restrictions, and record the original availability issue.
 
 ## Evidence
 
